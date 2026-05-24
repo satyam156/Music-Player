@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Custom Music Player</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>VibeStream Player</h1>
+        <button id="theme-toggle-btn">Toggle Theme</button>
+    </header>
+<main class="container">
+    
+    <section class="all-song-div">
+        <h2>All Songs</h2>
+        
+        <div class="search-wrapper">
+            <input type="text" id="song-search" placeholder="Search songs by title or artist...">
+        </div>
+
+        <div class="filter-controls">
+            <label for="genre-filter">Filter by Genre: </label>
+            <select id="genre-filter">
+                <option value="all">All Genres</option>
+                <option value="Pop">Pop</option>
+                <option value="Rock">Rock</option>
+                <option value="Jazz">Jazz</option>
+            </select>
+        </div>
+        <ul id="songs-list">
+            </ul>
+    </section>
+
+    <section class="card-div">
+        <h2>Now Playing</h2>
+        <div id="current-song-card">
+            </div>
+        
+        <audio id="audio-player" controls></audio>
+
+        <div class="card-controls">
+            <button id="prev-btn">Previous</button>
+            <button id="next-btn">Next</button>
+            <button id="add-to-playlist-btn">Add to Playlist</button>
+        </div>
+        
+        <div class="playlist-selector-wrapper">
+            <label for="target-playlist">Select Playlist: </label>
+            <select id="target-playlist">
+                </select>
+        </div>
+    </section>
+
+    <section class="playlist-div">
+        <h2>Playlists</h2>
+        
+        <div class="search-wrapper">
+            <input type="text" id="playlist-search" placeholder="Search playlists...">
+        </div>
+
+        <div class="create-playlist-form">
+            <input type="text" id="new-playlist-name" placeholder="Playlist Name...">
+            <button id="create-playlist-btn">Create Playlist</button>
+        </div>
+        <ul id="playlists-list">
+            </ul>
+        
+        <h3 id="current-playlist-heading">Playlist Songs</h3>
+        <ul id="playlist-songs-list">
+            </ul>
+    </section>
+
+</main>
+
+    <script src="app.js"></script>
+</body>
+</html>

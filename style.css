@@ -1,0 +1,294 @@
+/* ==========================================================================
+   1. Modern Theme Variable Setups
+   ========================================================================== */
+:root[data-theme="dark"] {
+    --bg-gradient: linear-gradient(135deg, #0f0c1b 0%, #201a30 100%);
+    --panel-bg: rgba(255, 255, 255, 0.04);
+    --panel-border: rgba(255, 255, 255, 0.08);
+    --text-main: #ffffff;
+    --text-muted: #b3b3b1;
+    --accent-color: #bb86fc;
+    --accent-hover: #d7b4ff;
+    --card-glow: rgba(187, 134, 252, 0.15);
+    --item-hover: rgba(255, 255, 255, 0.08);
+}
+
+:root[data-theme="light"] {
+    --bg-gradient: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    --panel-bg: rgba(255, 255, 255, 0.7);
+    --panel-border: rgba(0, 0, 0, 0.06);
+    --text-main: #1e1e24;
+    --text-muted: #5f6368;
+    --accent-color: #6200ee;
+    --accent-hover: #4b00b4;
+    --card-glow: rgba(98, 0, 238, 0.12);
+    --item-hover: rgba(0, 0, 0, 0.04);
+}
+
+/* ==========================================================================
+   2. Base & Layout Rules
+   ========================================================================== */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: var(--bg-gradient);
+    color: var(--text-main);
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    min-height: 100vh;
+    padding: 30px;
+    transition: background 0.4s ease, color 0.3s ease;
+}
+
+/* Header Component */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto 30px auto;
+    padding-bottom: 15px;
+    border-bottom: 1px solid var(--panel-border);
+}
+
+header h1 {
+    font-size: 1.8rem;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+/* Main Layout Grid */
+.container {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr 1fr;
+    gap: 25px;
+    max-width: 1200px;
+    margin: 0 auto;
+    align-items: start;
+}
+
+@media (max-width: 900px) {
+    .container {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Glassmorphic Panel Structure */
+section {
+    background: var(--panel-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--panel-border);
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+section:hover {
+    transform: translateY(-2px);
+}
+
+section h2 {
+    font-size: 1.3rem;
+    margin-bottom: 20px;
+    font-weight: 600;
+    border-left: 4px solid var(--accent-color);
+    padding-left: 10px;
+}
+
+/* ==========================================================================
+   3. Input Fields, Controls & Interactive Buttons
+   ========================================================================== */
+button {
+    background: var(--accent-color);
+    color: #fff;
+    border: none;
+    padding: 10px 18px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.1s ease;
+}
+
+button:hover {
+    background: var(--accent-hover);
+    transform: scale(1.02);
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+select, input[type="text"] {
+    background: var(--item-hover);
+    color: var(--text-main);
+    border: 1px solid var(--panel-border);
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    outline: none;
+    width: 100%;
+    transition: border-color 0.2s ease;
+}
+
+select:focus, input[type="text"]:focus {
+    border-color: var(--accent-color);
+}
+
+.filter-controls, .create-playlist-form {
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.create-playlist-form {
+    flex-direction: row;
+}
+
+.create-playlist-form input {
+    flex: 1;
+}
+
+/* ==========================================================================
+   4. Lists & Dynamic Elements (Songs / Playlists)
+   ========================================================================== */
+ul {
+    list-style: none;
+    max-height: 280px;
+    overflow-y: auto;
+    padding-right: 5px;
+}
+
+/* Custom Styled Scrollbar */
+ul::-webkit-scrollbar {
+    width: 6px;
+}
+ul::-webkit-scrollbar-track {
+    background: transparent;
+}
+ul::-webkit-scrollbar-thumb {
+    background: var(--panel-border);
+    border-radius: 4px;
+}
+ul::-webkit-scrollbar-thumb:hover {
+    background: var(--accent-color);
+}
+
+.song-item {
+    padding: 12px 16px;
+    border-radius: 8px;
+    margin-bottom: 8px;
+    background: rgba(255, 255, 255, 0.01);
+    border: 1px solid transparent;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.2s ease;
+}
+
+.song-item:hover {
+    background: var(--item-hover);
+    border-color: var(--panel-border);
+    transform: translateX(4px);
+}
+
+#playlists-list li {
+    padding: 12px 16px;
+    background: var(--item-hover);
+    border-radius: 8px;
+    margin-bottom: 8px;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+#playlists-list li:hover {
+    background: var(--accent-color);
+    color: white;
+}
+
+/* ==========================================================================
+   5. Dynamic Music Player Center Card
+   ========================================================================== */
+.card-div {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    box-shadow: 0 12px 40px var(--card-glow);
+}
+
+#current-song-card {
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+#current-song-card img {
+    width: 80%;
+    max-width: 220px;
+    aspect-ratio: 1/1;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-bottom: 15px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+    transition: transform 0.5s ease;
+}
+
+/* subtle image pulsation effect when loaded */
+#current-song-card img:hover {
+    transform: scale(1.04);
+}
+
+#current-song-card h3 {
+    font-size: 1.4rem;
+    margin-bottom: 6px;
+}
+
+#current-song-card p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+}
+
+/* Native Browser Audio Controls Refinement */
+audio {
+    width: 100%;
+    margin: 15px 0;
+    border-radius: 8px;
+}
+
+.card-controls {
+    display: flex;
+    gap: 10px;
+    width: 100%;
+    justify-content: center;
+    margin-bottom: 15px;
+}
+
+.card-controls button {
+    flex: 1;
+}
+
+/* Quick Utilities */
+.playlist-selector-wrapper {
+    width: 100%;
+    text-align: left;
+    margin-top: 10px;
+}
+
+.playlist-selector-wrapper label {
+    display: block;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+}
+
+h3 {
+    font-size: 1.1rem;
+    margin: 20px 0 10px 0;
+    color: var(--text-muted);
+}
